@@ -1,0 +1,273 @@
+UMKM SMART GROWTH OS - TECH STACK & SYSTEM ARCHITECTURE SPECIFICATION
+
+========================================================
+1. HIGH-LEVEL ARCHITECTURE
+========================================================
+
+The system is designed as a modular AI-powered SaaS platform using a microservices-oriented architecture.
+
+Core principle:
+- Separation of concerns (Finance, Ads, AI, Inventory, Analytics)
+- Event-driven communication between services
+- Scalable cloud-native deployment
+
+Architecture Layers:
+
+[1] Presentation Layer (Frontend)
+[2] API Gateway Layer
+[3] Core Microservices Layer
+[4] AI/ML Intelligence Layer
+[5] Data Layer
+[6] External Integrations Layer
+
+--------------------------------------------------------
+2. FRONTEND LAYER
+--------------------------------------------------------
+
+Technology Stack:
+- Next.js (React Framework)
+- TypeScript
+- TailwindCSS
+- Zustand / Redux (State Management)
+- Recharts / ECharts (Data Visualization)
+- React Query (Server State Sync)
+
+Responsibilities:
+- Business dashboard UI
+- Financial analytics visualization
+- Ads management interface
+- AI assistant chat interface
+- Inventory & order panels
+
+Design Principle:
+- Mobile-first (UMKM-friendly UI)
+- Low cognitive load interface
+- KPI-driven dashboard layout
+
+--------------------------------------------------------
+3. API GATEWAY LAYER
+--------------------------------------------------------
+
+Technology Stack:
+- Node.js (Express / Fastify)
+OR
+- NestJS (recommended for enterprise structure)
+
+Responsibilities:
+- Authentication & authorization
+- Request routing to microservices
+- Rate limiting
+- API aggregation layer
+- Logging & monitoring
+
+Security:
+- JWT-based authentication
+- OAuth2 (for external integrations)
+- Role-Based Access Control (RBAC)
+
+--------------------------------------------------------
+4. CORE BACKEND MICROSERVICES
+--------------------------------------------------------
+
+4.1 Finance Service
+- Transaction processing
+- Cashflow computation
+- Profit/loss engine
+- Financial health scoring
+
+Stack:
+- FastAPI (Python) OR Node.js
+- PostgreSQL
+- Redis (cache)
+
+--------------------------------------------------------
+
+4.2 Product & Inventory Service
+- SKU management
+- Stock tracking
+- Demand forecasting input data
+- Pricing suggestions
+
+Stack:
+- Node.js (NestJS recommended)
+- PostgreSQL
+
+--------------------------------------------------------
+
+4.3 Ads Automation Service
+- Meta Ads API integration
+- TikTok Ads API integration
+- Campaign generation engine
+- Budget optimization engine
+
+Stack:
+- Node.js
+- Queue system: BullMQ / RabbitMQ
+
+--------------------------------------------------------
+
+4.4 Analytics Service
+- Funnel tracking (view → click → purchase)
+- Customer segmentation
+- Behavioral analytics
+- KPI computation engine
+
+Stack:
+- Python (FastAPI)
+- Pandas / NumPy
+- PostgreSQL + ClickHouse (optional for scale)
+
+--------------------------------------------------------
+
+4.5 Automation Engine
+- Workflow scheduler
+- Auto posting system
+- Notification engine
+- Trigger-based automation rules
+
+Stack:
+- Node.js
+- Redis Queue / Temporal.io (advanced)
+
+--------------------------------------------------------
+
+--------------------------------------------------------
+5. AI / MACHINE LEARNING LAYER
+--------------------------------------------------------
+
+Core AI Components:
+
+5.1 LLM Integration Layer
+- OpenAI API OR
+- Ollama (local LLM option for cost efficiency)
+
+Functions:
+- Business assistant chatbot
+- Marketing content generation
+- Decision explanation engine
+
+--------------------------------------------------------
+
+5.2 Predictive ML Models
+- Sales forecasting model (time series)
+- Product demand prediction
+- Churn prediction
+- Pricing optimization model
+
+Stack:
+- Python
+- Scikit-learn
+- XGBoost / LightGBM
+- Prophet (forecasting)
+
+--------------------------------------------------------
+
+5.3 Recommendation Engine
+- Product prioritization
+- Ad budget allocation suggestions
+- Inventory restock recommendations
+
+--------------------------------------------------------
+
+6. DATA LAYER
+--------------------------------------------------------
+
+Primary Database:
+- PostgreSQL (relational core data)
+
+Cache Layer:
+- Redis (real-time performance boost)
+
+Analytics Storage:
+- ClickHouse / BigQuery (for large-scale event data)
+
+File Storage:
+- AWS S3 / Cloudflare R2
+
+--------------------------------------------------------
+
+7. EVENT & MESSAGE SYSTEM
+--------------------------------------------------------
+
+Purpose:
+- Communication between microservices
+- Real-time updates
+
+Technology:
+- Kafka (large scale)
+OR
+- RabbitMQ (lightweight MVP)
+OR
+- Redis Pub/Sub (early stage)
+
+--------------------------------------------------------
+
+8. EXTERNAL INTEGRATIONS
+--------------------------------------------------------
+
+- Meta Graph API (Ads + Insights)
+- TikTok Ads API
+- Google Analytics Data API
+- WhatsApp Business API (customer communication)
+- Payment APIs (QRIS via aggregator services)
+
+--------------------------------------------------------
+
+9. DEPLOYMENT ARCHITECTURE
+--------------------------------------------------------
+
+Cloud Infrastructure:
+- AWS / GCP / Azure (or low-cost VPS for MVP)
+
+Containerization:
+- Docker
+- Kubernetes (for scaling stage)
+
+CI/CD:
+- GitHub Actions
+- Docker Registry
+
+Hosting Pattern:
+- Frontend: Vercel / Cloudflare Pages
+- Backend: VPS / Cloud Run / ECS
+
+--------------------------------------------------------
+
+10. SECURITY ARCHITECTURE
+--------------------------------------------------------
+
+- JWT Authentication
+- API Gateway rate limiting
+- Encrypted database fields (sensitive finance data)
+- HTTPS everywhere (TLS)
+- Role-based access control (Admin / User / Analyst)
+
+--------------------------------------------------------
+
+11. SCALABILITY DESIGN
+--------------------------------------------------------
+
+Stage 1 (MVP):
+- Monolithic backend (FastAPI or Node.js)
+- PostgreSQL + Redis
+- Simple AI integration
+
+Stage 2 (Growth):
+- Split microservices
+- Add event-driven system
+- Introduce analytics engine
+
+Stage 3 (Enterprise):
+- Full distributed system
+- Kafka event streaming
+- Multi-region deployment
+
+--------------------------------------------------------
+
+12. CORE DESIGN PRINCIPLE
+--------------------------------------------------------
+
+- Simplicity first for UMKM users
+- Complex AI behind simple UI
+- Automated decision-making layer
+- Real-time actionable insights
